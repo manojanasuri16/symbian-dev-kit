@@ -1,0 +1,29 @@
+// HelloNative: minimal S60 3rd Edition GUI application (AVKON), no special capabilities.
+TARGET          hellonative.exe
+TARGETTYPE      exe
+// 0x100039ce = standard GUI app; UID3 must be unique per app. 0xE0000000-0xEFFFFFFF is the
+// unprotected range for self-signed apps. SECUREID must equal UID3. Change both for your own app.
+UID             0x100039ce 0xE0000002
+SECUREID        0xE0000002
+VENDORID        0
+CAPABILITY      None
+EPOCSTACKSIZE   0x5000
+
+SOURCEPATH      ..\src
+SOURCE          hellonative.cpp
+SOURCE          appui.cpp
+SOURCE          container.cpp
+
+SOURCEPATH      ..\data
+START RESOURCE  hellonative.rss
+HEADER
+TARGETPATH      resource\apps
+END
+START RESOURCE  hellonative_reg.rss
+TARGETPATH      \private\10003a3f\import\apps
+END
+
+USERINCLUDE     ..\inc
+SYSTEMINCLUDE   \epoc32\include
+
+LIBRARY         euser.lib apparc.lib cone.lib eikcore.lib avkon.lib eikcoctl.lib

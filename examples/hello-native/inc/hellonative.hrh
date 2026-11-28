@@ -1,0 +1,8 @@
+#ifndef HELLONATIVE_HRH
+#define HELLONATIVE_HRH
+enum THelloNativeCommands
+    {
+    EHelloNativeCmdTap = 0x6001,   // must not be 0
+    EHelloNativeCmdAbout
+    };
+#endif

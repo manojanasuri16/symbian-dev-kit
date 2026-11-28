@@ -1,0 +1,40 @@
+NAME HELN
+
+#include <eikon.rh>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include <appinfo.rh>
+#include "hellonative.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+
+RESOURCE TBUF r_default_document_name { buf = "HELN"; }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_hellonative_menubar;
+    cba = R_AVKON_SOFTKEYS_OPTIONS_EXIT;
+    }
+
+RESOURCE MENU_BAR r_hellonative_menubar
+    {
+    titles = { MENU_TITLE { menu_pane = r_hellonative_menu; } };
+    }
+
+RESOURCE MENU_PANE r_hellonative_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = EHelloNativeCmdTap;   txt = "Tap"; },
+        MENU_ITEM { command = EHelloNativeCmdAbout; txt = "About"; },
+        MENU_ITEM { command = EAknSoftkeyExit;      txt = "Exit"; }
+        };
+    }
+
+// Name shown in the application grid. An icon needs an .mif (see the README); without
+// one the phone shows a default icon.
+RESOURCE LOCALISABLE_APP_INFO r_hellonative_localisable_app_info
+    {
+    short_caption = "HelloNative";
+    caption_and_icon = CAPTION_AND_ICON_INFO { caption = "HelloNative"; number_of_icons = 0; };
+    }

@@ -1,0 +1,6 @@
+build/
+dist/
+cert/
+group/*.mk
+group/BLD.INF
+group/bld.inf.bak

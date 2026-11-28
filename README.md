@@ -11,6 +11,7 @@ Teach an AI coding agent (Claude Code, Codex, Cursor, ...) to build **Symbian S6
 | `tools/setup-pys60-tools.sh` | private Python 2.7 + Ensymble + PyS60 runtime |
 | `templates/` | build scripts for native code and PyS60 apps |
 | `examples/hello-pys60/` | a complete app that builds to a .sis: `sh examples/hello-pys60/build.sh` |
+| `examples/hello-native/` | native C++ GUI app skeleton (AVKON), builds to a .sis |
 | `docs/WRITING-PYS60-APPS.md` | Python 2.2 rules, `appuifw` basics, debug loop, example apps |
 | `install.sh` | install the skill into `~/.claude/skills` |
 
