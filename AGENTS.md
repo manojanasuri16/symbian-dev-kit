@@ -8,8 +8,9 @@ When the user says "set this up":
 2. Clone `https://github.com/manojanasuri16/symbian-s60v3-toolchain` next to this repo, install its host packages, run `sh fetch.sh && sh setup.sh`.
 3. Run `sh tools/setup-pys60-tools.sh` for Python-for-S60 apps.
 4. Verify by building `../symbian-s60v3-toolchain/examples/hellopyd`, then say what works.
-5. Optional: `sh install.sh` installs the skill for Claude Code.
+5. Build `examples/hello-pys60/build.sh` to verify the packaging chain. New apps: copy that folder, change UID/name.
+6. Optional: `sh install.sh` installs the skill for Claude Code.
 
 Rules: ask before installing system packages with sudo; everything else stays inside the repo folders.
 Never commit certificates/keys. Never hard-code absolute home paths into scripts.
-Check UID uniqueness before assigning one (see the skill). Templates are in `templates/`.
+Check UID uniqueness before assigning one (see the skill). Templates are in `templates/`, app-writing help in `docs/WRITING-PYS60-APPS.md`.

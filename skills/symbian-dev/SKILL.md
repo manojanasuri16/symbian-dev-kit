@@ -35,6 +35,8 @@ cd <project>/group && bldmake bldfiles && abld build gcce urel
 - Native `.pyd`: needs the right UID and an **ordinal-1 init export** (freeze with a `.def`); goes in `\sys\bin`, loaded with `imp.load_dynamic` on 3rd Ed.
 - GCCE exports vtables first, so mind `.def` ordering. Big stacks need a thread with a larger stack.
 
+Start new apps from `examples/hello-pys60/`; UI and Python 2.2 details: `docs/WRITING-PYS60-APPS.md`.
+
 ## 4. Signing, UIDs, capabilities
 - Self-signed cert works only on an **unlocked phone** (Open4All, e.g. RomPatcher+ "Open4All rp+" / EasyHackKit). Install failures like "access not granted" / "Update error" usually mean it is off: ask first.
 - Make the cert valid 2008-2037 so it still installs when the phone's date is set back.
