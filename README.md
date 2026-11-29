@@ -13,6 +13,7 @@ Teach an AI coding agent (Claude Code, Codex, Cursor, ...) to build **Symbian S6
 | `examples/hello-pys60/` | a complete app that builds to a .sis: `sh examples/hello-pys60/build.sh` |
 | `examples/hello-native/` | native C++ GUI app skeleton (AVKON), builds to a .sis |
 | `docs/WRITING-PYS60-APPS.md` | Python 2.2 rules, `appuifw` basics, debug loop, example apps |
+| `docs/APP-PLATFORMS.md` | every way to build S60 3rd apps (PyS60, native, Open C, Qt, Java ME, WRT ...), compared |
 | `install.sh` | install the skill into `~/.claude/skills` |
 
 The compiler, SDKs and GnuPoc come from
