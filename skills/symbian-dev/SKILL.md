@@ -40,7 +40,7 @@ Start new apps from `examples/hello-pys60/` (Python) or `examples/hello-native/`
 ## 4. Signing, UIDs, capabilities
 - Self-signed cert works only on an **unlocked phone** (Open4All, e.g. RomPatcher+ "Open4All rp+" / EasyHackKit). Install failures like "access not granted" / "Update error" usually mean it is off: ask first.
 - Make the cert valid 2008-2037 so it still installs when the phone's date is set back.
-- Use the **unprotected test range 0xE0000000-0xEFFFFFFF** or your own allocated UIDs. **Two binaries with the same UID/SID give "Unable to install"**: keep a UID registry in your project and grep for a UID before using it.
+- Use the **unprotected test range 0xE0000000-0xEFFFFFFF** or your own allocated UIDs. **Two binaries with the same UID/SID give "Unable to install"**: keep one UID registry file in your project (UID, project, binary or package, status: active/retired/reserved) and a small script that greps every `.mmp`, `.pkg`, build script and source file for your UID prefix, fails on clashes or unregistered UIDs, and prints the next free UID. Run it before assigning a UID and before every release build. Never reuse a retired UID: old versions may still be installed on someone's phone.
 - Depend only on platform UID `0x101F7961` (S60 3rd Edition, any version) in the `.pkg`, never FP1/FP2 alone.
 - Capabilities beyond user-grantable (e.g. MultimediaDD, ReadDeviceData) need the unlocked phone.
 
@@ -49,6 +49,7 @@ Start new apps from `examples/hello-pys60/` (Python) or `examples/hello-native/`
 - `abld` output files in `group/` are per-EPOCROOT: use a scratch copy to compile-check against the other SDK.
 - FP2-only APIs (e.g. ECam advanced settings) do not exist on FP1: make an `_fp1` variant.
 - Modern host tools: GnuPoc needs the compat wrappers/patches from the toolchain repo; if a new distro breaks a tool, fix it there.
+- `.c` files in an `.mmp` are compiled by `g++ -x c` with the C++-only `-Wno-ctor-dtor-privacy`, so cc1 warns once per C file, and makmake warns that it cannot find GCC's own `stddef.h`/`limits.h`/`stdbool.h`. For warning-free C99 code (e.g. a vendored C library) compile it in `build.sh` with `arm-none-symbianelf-gcc -std=gnu99 -march=armv5t -mapcs -msoft-float -O2 -fno-unit-at-a-time -nostdinc -I<shims> -I<gcc include>`, `ar` it into `epoc32/release/armv5/urel/<name>.lib` and link it with `STATICLIBRARY`. There is no libc unless you link estlib/Open C: small shim headers that map `malloc`/`memcpy`/`sqrt` to `User::Alloc`/`Mem::` wrappers work.
 - `arm-none-symbianelf-gcc: No such file` although it exists = 32-bit loader missing (`lib32-glibc` / `libc6:i386`).
 
 ## 6. Working rules
