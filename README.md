@@ -19,4 +19,6 @@ Teach an AI coding agent (Claude Code, Codex, Cursor, ...) to build **Symbian S6
 The compiler, SDKs and GnuPoc come from
 [symbian-s60v3-toolchain](https://github.com/manojanasuri16/symbian-s60v3-toolchain) (fetch + setup scripts, fixes for modern Linux).
 
+To install, run and debug apps on the phone from the PC (adb-style, Wi-Fi or USB), see [SymbioLink](https://github.com/manojanasuri16/SymbioLink).
+
 Start with [SETUP-WITH-AI.md](SETUP-WITH-AI.md). Licence: MIT.

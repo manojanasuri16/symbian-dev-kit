@@ -52,5 +52,8 @@ Start new apps from `examples/hello-pys60/` (Python) or `examples/hello-native/`
 - `.c` files in an `.mmp` are compiled by `g++ -x c` with the C++-only `-Wno-ctor-dtor-privacy`, so cc1 warns once per C file, and makmake warns that it cannot find GCC's own `stddef.h`/`limits.h`/`stdbool.h`. For warning-free C99 code (e.g. a vendored C library) compile it in `build.sh` with `arm-none-symbianelf-gcc -std=gnu99 -march=armv5t -mapcs -msoft-float -O2 -fno-unit-at-a-time -nostdinc -I<shims> -I<gcc include>`, `ar` it into `epoc32/release/armv5/urel/<name>.lib` and link it with `STATICLIBRARY`. There is no libc unless you link estlib/Open C: small shim headers that map `malloc`/`memcpy`/`sqrt` to `User::Alloc`/`Mem::` wrappers work.
 - `arm-none-symbianelf-gcc: No such file` although it exists = 32-bit loader missing (`lib32-glibc` / `libc6:i386`).
 
-## 6. Working rules
+## 6. Testing on the phone without touching it
+If the user has [SymbioLink](https://github.com/manojanasuri16/SymbioLink) on the phone (`pipx install symbiolink`, needs Open4All): `symdb install app.sis [--drive C]` (silent), `symdb uninstall 0x<uid>`, `symdb shell am start <uid|name>`, `symdb shell ps` / `kill`, `symdb logcat -f [file]`, `symdb push` / `pull`, `symdb screencap`, `symdb input key <name>`, `symcast` for a live mirror. Use it for the build-install-run-read-log loop instead of asking the user to copy and tap.
+
+## 7. Working rules
 Put build steps in a `build.sh` per project, rather than running tools ad hoc. Bump the app version for every build handed over. Keep keys and certs out of git.

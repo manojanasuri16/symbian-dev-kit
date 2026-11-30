@@ -41,7 +41,8 @@ Draw with `graphics.Image` on a `Canvas` for games and custom UI.
 1. Lint and run logic in PC tests (Python 2.7 with the Python 2.2 checks).
 2. Build the .sis, copy it to the card's `Install` folder, install on the phone.
 3. App errors: have `launcher.py` catch the exception and show/log it (see the example), then read the log file from the card.
-4. "Unable to install": duplicate UID. "Update error"/"access not granted": capabilities need an Open4All phone.
+4. Hands-off alternative (unlocked phone): [SymbioLink](https://github.com/manojanasuri16/SymbioLink) (`pipx install symbiolink`) is adb for S60v3 over Wi-Fi or USB. `symdb install app.sis` installs silently, `symdb shell am start <uid>` starts the app, `symdb logcat -f` follows its log, `symdb pull` fetches files and `symcast` mirrors the screen with keypad control, so an agent can run the whole loop without touching the phone.
+5. "Unable to install": duplicate UID. "Update error"/"access not granted": capabilities need an Open4All phone.
 
 ## Going native
 Speed or system APIs (camera LED, crypto, audio hardware) need a Symbian C++ `.pyd` extension: see the toolchain README, "Writing a native PyS60 module", and `symbian-torch-pyd` for a worked, device-tested one.
